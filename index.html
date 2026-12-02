@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Kisah Pulau Mayat Labuan — A Digital Folklore Storytelling Experience & WebAR Exhibition by Group 17.">
+  <meta name="theme-color" content="#0D2E92">
+  <title>Kisah Pulau Mayat Labuan | Digital Folklore &amp; WebAR</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./assets/ar/three.module.js",
+        "three/addons/renderers/CSS3DRenderer.js": "./assets/ar/CSS3DRenderer.js"
+      }
+    }
+  </script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#story">Skip to the legend</a>
+
+  <header class="masthead">
+    <nav class="wrap mast-inner" aria-label="Main navigation">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">≈</span>
+        <span>Pulau Mayat</span>
+      </a>
+      <div class="nav-links">
+        <a href="#story">The Story</a>
+        <a href="#characters">The Souls</a>
+        <a href="#ar">WebAR</a>
+        <a href="#quiz">The Challenge</a>
+        <a href="#team">Storytellers</a>
+        <a href="#faq">Guidance</a>
+      </div>
+      <div class="nav-tools">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">☾</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <!-- SECTION 1: HERO -->
+    <section class="hero" aria-labelledby="title">
+      <picture class="hero-image" aria-hidden="true">
+        <source media="(max-width: 600px)" srcset="assets/site/hero-mobile.jpg">
+        <img src="assets/site/labuan-hero.jpg" width="1672" height="941" alt="" fetchpriority="high">
+      </picture>
+      <div class="hero-tone" aria-hidden="true"></div>
+      <div class="ocean-rays" aria-hidden="true"></div>
+
+      <div class="wrap hero-copy">
+        <p class="eyebrow">Labuan Maritime Folklore · Digital Exhibition</p>
+        <h1 id="title">
+          <span>Kisah Pulau Mayat</span>
+          <em>Labuan</em>
+        </h1>
+        <p class="hero-caption">
+          A tale forgotten by time. A love tested by fate.<br>
+          A legend that still echoes across the waters of Labuan.
+        </p>
+        <p class="hero-sub">Beyond the waves of Labuan lies a story of love, sacrifice, and a mystery that refuses to be forgotten.</p>
+        <div class="hero-actions">
+          <a class="button main-button" href="#story">📖 Uncover The Legend</a>
+          <a class="button quiet" href="#ar" data-scan>📱 Bring The Story To Life</a>
+        </div>
+      </div>
+      <a class="scroll-link" href="#legend" aria-label="Descend into the legend">↓</a>
+    </section>
+
+    <!-- SECTION 2 & 3: ABOUT THE LEGEND & PROJECT STATISTICS -->
+    <div class="ocean">
+      <div class="ocean-rays" aria-hidden="true"></div>
+      <section class="wrap legend" id="legend" aria-labelledby="legend-title">
+        <p class="eyebrow">Nilam &amp; Anding</p>
+        <h2 id="legend-title">The Legend Beneath The Waves</h2>
+        <div class="legend-prose">
+          <p>Long before modern maps charted the seas of Labuan, whispers of a tragic tale drifted across the waves.</p>
+          <p>A story of devotion, difficult choices, and an island forever bound to its destiny.</p>
+          <p>The legend has survived generations, carried not by books alone, but through stories shared from one storyteller to another.</p>
+        </div>
+      </section>
+
+      <ol class="wrap legend-timeline" aria-label="Arc of the legend">
+        <li>01 · The Beginning<span>Two souls bound by quiet dreams in a coastal village</span></li>
+        <li>02 · The Departure<span>A lone sampan leaving familiar shores behind</span></li>
+        <li>03 · The Oath<span>Words spoken in sorrow that fate refused to undo</span></li>
+        <li>04 · The Mystery<span>Two islands resting side by side off Labuan</span></li>
+      </ol>
+
+      <!-- SECTION 3: PROJECT STATISTICS -->
+      <section class="wrap stats-bar" aria-label="Exhibition highlights">
+        <div class="stat-pill"><strong>📖 12</strong><span>Story Pages</span></div>
+        <div class="stat-pill"><strong>🎭 2</strong><span>Main Characters</span></div>
+        <div class="stat-pill"><strong>📱 12</strong><span>AR Experiences</span></div>
+        <div class="stat-pill"><strong>🧠 10</strong><span>Quiz Questions</span></div>
+        <div class="stat-pill"><strong>🏆 1</strong><span>Achievement Certificate</span></div>
+      </section>
+    </div>
+
+    <!-- SECTION 4: USER JOURNEY -->
+    <section class="section journey-section" id="journey" aria-labelledby="journey-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Voyage Map</p>
+          <h2 id="journey-title">Begin Your Journey Through The Legend</h2>
+          <p class="section-sub">Follow the footsteps of those who sailed before you and uncover the mystery hidden within Pulau Mayat.</p>
+        </header>
+        <ol class="journey">
+          <li>
+            <a href="#story">
+              <span class="step-badge">Step 01</span>
+              <h3>📖 Turn The First Page</h3>
+              <p>Every legend begins with a story waiting to be discovered.</p>
+            </a>
+          </li>
+          <li>
+            <a href="#characters">
+              <span class="step-badge">Step 02</span>
+              <h3>🎭 Meet The Souls Behind The Tale</h3>
+              <p>Learn about the individuals whose lives shaped the fate of the island.</p>
+            </a>
+          </li>
+          <li>
+            <a href="#scenes">
+              <span class="step-badge">Step 03</span>
+              <h3>📱 Unlock Hidden Realities</h3>
+              <p>Use augmented reality to reveal what cannot be seen through ordinary pages.</p>
+            </a>
+          </li>
+          <li>
+            <a href="#ar" data-scan>
+              <span class="step-badge">Step 04</span>
+              <h3>✨ Witness The Legend Awaken</h3>
+              <p>Bring the story into your world and experience it beyond imagination.</p>
+            </a>
+          </li>
+          <li>
+            <a href="#quiz">
+              <span class="step-badge">Step 05</span>
+              <h3>🏆 Prove Your Knowledge</h3>
+              <p>Test your understanding and earn recognition as a keeper of the legend.</p>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DIGITAL STORYBOOK -->
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Interactive Chronicle</p>
+          <h2 id="story-title">Turn Each Page, Uncover Each Secret</h2>
+          <p class="section-sub">Every page reveals another chapter of a legend carried through generations.</p>
+        </header>
+
+        <div class="story-grid" id="bookReader">
+          <figure class="scene-stage book-page" id="bookArt">
+            <img id="pageImage" src="assets/site/page-01.jpg" width="400" height="567" loading="lazy" decoding="async" alt="Page 1 illustration">
+            <figcaption class="stage-label" id="scenePageBadge">AR Interactive Folio</figcaption>
+          </figure>
+
+          <article class="story-panel">
+            <div class="story-meta">
+              <div class="lang-control">
+                <label for="language">Story Language</label>
+                <select id="language">
+                  <option value="en">English</option>
+                  <option value="ms">Bahasa Melayu</option>
+                  <option value="kdy">Kedayan (Audio)</option>
+                </select>
+              </div>
+              <span id="pageCount" aria-live="polite">1 / 12</span>
+            </div>
+
+            <h3 id="pageTitle" lang="en">Two islands off Labuan</h3>
+            <p id="pageText" lang="en"></p>
+
+            <div class="voice-bar">
+              <button class="button quiet" id="playVoiceBtn" type="button">🔊 Hear The Tale</button>
+              <button class="button bare" id="stopVoiceBtn" type="button">⏹ Pause Voice</button>
+            </div>
+            <p id="voiceStatus" class="status" role="status"></p>
+
+            <nav id="pageJumpGrid" class="page-grid" aria-label="Choose chapter page"></nav>
+
+            <div class="page-arrows">
+              <button class="button bare" id="prevPage" type="button">← Previous Page</button>
+              <button class="button quiet" id="nextPage" type="button">Next Page →</button>
+            </div>
+
+            <div class="marker-callout">
+              <p class="marker-copy">
+                <strong>Don't have the physical book?</strong><br>
+                The legend remains within your reach. Scan this marker directly from your screen using a mobile phone and continue your journey.
+              </p>
+              <div class="voice-bar">
+                <button class="button bare" id="openMarker" type="button">🔍 View Marker In Full</button>
+                <a class="button main-button" href="#ar" data-scan>📱 Experience This Scene</a>
+              </div>
+            </div>
+
+            <div id="bookEnding" class="book-ending" hidden>
+              <p><strong>The tale has been told. Now witness it come alive.</strong></p>
+              <div class="voice-bar">
+                <a class="button main-button" href="#ar" data-scan>✨ Bring The Legend To Life</a>
+                <a class="button quiet" href="#characters">🎭 Meet The Characters</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CHARACTER SECTION -->
+    <section class="section cast" id="characters" aria-labelledby="cast-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Those Who Shaped The Fate Of Pulau Mayat</p>
+          <h2 id="cast-title">The Souls Behind The Legend</h2>
+        </header>
+
+        <div class="character-grid">
+          <article class="character-card" data-character="nilam">
+            <div class="portrait">
+              <img src="assets/site/nilam.jpg" alt="Portrait of Nilam" loading="lazy" decoding="async">
+            </div>
+            <div class="character-info">
+              <span class="char-tag">Pulau Rusukan Kecil</span>
+              <h3>Nilam</h3>
+              <p>Bound by circumstance and tested by destiny, Nilam stands at the heart of a tale that would forever change the fate of an island.</p>
+              <button class="button main-button" type="button">✨ Witness Their Story</button>
+              <p class="status model-status" role="status"></p>
+            </div>
+          </article>
+
+          <article class="character-card" data-character="anding">
+            <div class="portrait">
+              <img src="assets/site/anding.jpg" alt="Portrait of Anding" loading="lazy" decoding="async">
+            </div>
+            <div class="character-info">
+              <span class="char-tag">Pulau Rusukan Besar</span>
+              <h3>Anding</h3>
+              <p>Loyal beyond reason and fearless before uncertainty, Anding's journey became inseparable from the legend remembered today.</p>
+              <button class="button main-button" type="button">✨ Witness Their Story</button>
+              <p class="status model-status" role="status"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: AR EXPERIENCE & 3-CARD INTERACTIVE CAROUSEL -->
+    <section class="section scan" id="ar" aria-labelledby="ar-title">
+      <div class="ocean-rays" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="scan-grid">
+          <div class="scan-copy">
+            <p class="eyebrow">Augmented Reality</p>
+            <h2 id="ar-title">Bring The Legend Into Your World</h2>
+            <p class="section-sub">Point your camera toward any illustrated page or digital marker and watch the story awaken before your eyes.</p>
+            <p>What was once confined to the pages of a storybook can now appear before you. Explore the scene, then turn the page to continue — or open a marker on another screen to experience it without the printed book.</p>
+
+            <div class="voice-bar">
+              <button class="button main-button" id="cameraButton" type="button">🚀 Awaken The Legend</button>
+              <button class="button quiet" id="openCurrentMarkerBtn" type="button">🔍 Open Page Marker</button>
+              <button class="button bare" id="replayDetectedVoice" type="button" disabled>🔊 Replay Narration</button>
+            </div>
+
+            <div class="scan-meta-links">
+              <a class="inline-link" href="#scenes">↓ All 3D scenes &amp; markers</a>
+              <span aria-hidden="true"> · </span>
+              <a class="inline-link" href="#camera-help">Camera permission guide</a>
+            </div>
+
+            <p class="status">Scan Chapters 1–6 for 3D with sound. Chapters 7–12 play narration and background sound. Drag to turn a model, pinch to zoom or tap to switch animation.</p>
+            <p class="status" id="cameraStatus" role="status"></p>
+            <p class="status" id="clip-name" aria-live="polite"></p>
+            <p class="privacy-note">Camera images stay strictly on your device.</p>
+          </div>
+
+          <!-- VIEWFINDER FRAME INSPIRED BY REFERENCE -->
+          <div class="viewfinder-wrap">
+            <div id="arPreview" class="ar-preview">
+              <div class="vf-hud-top" aria-hidden="true">
+                <span class="vf-pill"><i class="vf-dot"></i> <span id="vfStateLabel">THE AR VIEWFINDER</span></span>
+                <span class="vf-tag">AUTO SCAN</span>
+              </div>
+
+              <div class="vf-reticle" aria-hidden="true">
+                <span class="vf-corner tl"></span>
+                <span class="vf-corner tr"></span>
+                <span class="vf-corner bl"></span>
+                <span class="vf-corner br"></span>
+              </div>
+
+              <div id="ar-container"></div>
+              <div id="arOverlayText" class="ar-overlay">Camera standing by. Tap "Awaken The Legend" and frame a story page.</div>
+              <div class="ar-session-bar" id="arSessionBar" hidden>
+                <button type="button" id="arBack">← Exit AR</button>
+                <span id="arChapter">Scan a chapter</span>
+                <select id="arVoice" aria-label="Narration language">
+                  <option value="en">English</option>
+                  <option value="ms">Bahasa Melayu</option>
+                  <option value="kdy">Kedayan</option>
+                </select>
+                <button type="button" id="arSound" aria-pressed="false">Sound on</button>
+              </div>
+              <details class="ar-tool-dock" id="arTools" hidden>
+                <summary>Scene tools</summary>
+                <div class="ar-tool-panel">
+                  <button type="button" id="arBoat">Change animation</button>
+                  <button type="button" id="arSpin" aria-pressed="true">Pause rotation</button>
+                  <button type="button" id="resetARView">Reset 3D View</button>
+                  <button type="button" id="arNarration">Play narration</button>
+                  <button type="button" id="arEffect">Play scene effect</button>
+                </div>
+              </details>
+              <button id="expandAR" type="button" class="expand" aria-label="Expand AR viewport" aria-pressed="false">⛶</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-CARD INTERACTIVE CAROUSEL -->
+        <div id="scenes" class="scene-hub">
+          <header class="section-head">
+            <p class="eyebrow">12 Sacred Markers</p>
+            <h3>Chapters Of The Living Legend</h3>
+            <p class="section-sub">Browse the twelve illustrated markers and summon any chapter into augmented reality.</p>
+          </header>
+
+          <div id="arCards" class="scene-carousel-deck" aria-live="polite"></div>
+
+          <div class="carousel-controls" aria-label="Scene carousel navigation">
+            <button type="button" class="button quiet" id="carouselPrev">← Previous</button>
+            <div id="carouselDots" class="carousel-dots" role="tablist" aria-label="Scene groups"></div>
+            <button type="button" class="button quiet" id="carouselNext">Next →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8, 9 & 10: QUIZ, RESULT TIERS & CERTIFICATE -->
+    <section class="section quiz" id="quiz" aria-labelledby="quiz-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Trial of Remembrance</p>
+          <h2 id="quiz-title">The Legend Challenge</h2>
+          <p class="section-sub">Have you truly listened to the whispers of Pulau Mayat, or do its secrets still remain hidden from you?</p>
+        </header>
+
+        <div class="quiz-panel">
+          <div id="quizIntro">
+            <p>Only those who understand the tale may earn the title of <strong>Keeper of the Legend</strong>. Answer 10 trials across the tale — 20 seconds per question in timed mode.</p>
+
+            <div class="learning-outcome">
+              <h3>Learning Outcomes</h3>
+              <p>After completing this experience, explorers will:</p>
+              <ul>
+                <li>Understand the legend of Pulau Mayat and its roots in Labuan folklore.</li>
+                <li>Recognize the main characters, Nilam and Anding, and the consequences of their choices.</li>
+                <li>Learn the cultural significance and moral wisdom preserved in the story.</li>
+                <li>Experience interactive storytelling through Web Augmented Reality.</li>
+                <li>Demonstrate comprehension through The Legend Challenge.</li>
+              </ul>
+            </div>
+
+            <label class="untimed-label">
+              <input id="untimed" type="checkbox"> Explore without a countdown timer
+            </label>
+            <div class="quiz-actions">
+              <button id="startQuiz" class="button main-button" type="button">🧠 Accept The Challenge</button>
+            </div>
+          </div>
+
+          <div id="quizPlay" hidden>
+            <div class="story-meta">
+              <span id="questionCount"></span>
+              <span id="quizTimer"></span>
+            </div>
+            <progress id="quizProgress" max="10" value="1" aria-label="Challenge progress"></progress>
+            <h3 id="questionText" tabindex="-1"></h3>
+            <div id="quizOptions" class="quiz-options"></div>
+            <p id="quizFeedback" role="status"></p>
+            <div class="page-arrows">
+              <button id="prevQuestion" class="button bare" type="button">← Previous</button>
+              <button id="nextQuestion" class="button main-button" type="button">Next Trial →</button>
+            </div>
+          </div>
+
+          <div id="quizResult" hidden>
+            <p id="scoreBadge" class="eyebrow"></p>
+            <h3 id="scoreTitle" tabindex="-1"></h3>
+            <p id="scoreText" class="result-message"></p>
+
+            <form id="certificateForm">
+              <label for="personName">Inscribe your name on the certificate</label>
+              <input id="personName" maxlength="70" placeholder="Enter your full name" required autocomplete="off">
+              <button class="button main-button" type="submit">🏆 Claim Certificate</button>
+            </form>
+
+            <section id="certificate" hidden aria-label="Certificate of Folklore Mastery">
+              <div class="certificate-paper">
+                <p class="cert-kicker">Kisah Pulau Mayat Labuan · Keeper of The Legend</p>
+                <h3>Certificate of Folklore Mastery</h3>
+                <p class="cert-sub">Presented in recognition of outstanding achievement in exploring and understanding the legend of Pulau Mayat.</p>
+                <p id="certificateName"></p>
+                <p id="certificateDetails"></p>
+                <p class="cert-foot">May this certificate stand as a reminder that stories endure when they are remembered and shared.</p>
+              </div>
+              <div class="quiz-actions">
+                <button class="button quiet" id="downloadPNG" type="button">⬇ Download PNG</button>
+                <button class="button quiet" id="downloadPDF" type="button">⬇ Download PDF</button>
+                <button class="button bare" id="shareResult" type="button">📤 Share Achievement</button>
+              </div>
+              <p id="certificateStatus" class="status" role="status"></p>
+            </section>
+
+            <button id="restartQuiz" class="button bare" type="button">↻ Re-enter The Challenge</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 11: TEAM -->
+    <section class="section team" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">The Minds Behind The Legend</p>
+          <h2 id="team-title">Those Who Brought The Story To Life</h2>
+          <p class="section-sub">Every legend requires storytellers. Behind this digital experience is a dedicated team committed to preserving folklore through creativity, technology, and innovation.</p>
+        </header>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <span class="step-badge">Group 17 · Lead &amp; WebAR</span>
+            <h3>Muhamad Haziq Bin Nasir</h3>
+            <p>WebAR Architecture, Front-End Engineering &amp; Interactive Storytelling</p>
+          </article>
+          <article class="team-card">
+            <span class="step-badge">Group 17 · 3D &amp; Visuals</span>
+            <h3>3D Environment &amp; Character Artist</h3>
+            <p>Blender 3D Modeling, Scene Composition &amp; Storybook Illustration</p>
+          </article>
+          <article class="team-card">
+            <span class="step-badge">Group 17 · Narrative &amp; Audio</span>
+            <h3>Folklore Script &amp; Narration Lead</h3>
+            <p>Bilingual Adaptation, Voice Direction &amp; Cultural Research</p>
+          </article>
+          <article class="team-card">
+            <span class="step-badge">Group 17 · UX &amp; QA</span>
+            <h3>Interactive Experience &amp; Testing</h3>
+            <p>User Journey Design, Cross-Device Testing &amp; Exhibition Showcase</p>
+          </article>
+        </div>
+
+        <p class="team-note">
+          Produced for <strong>IT32603 Augmented Reality</strong>, Multimedia Technology Programme, Faculty of Computing and Informatics, <strong>Universiti Malaysia Sabah Kampus Antarabangsa Labuan (UMSKAL)</strong>. Adapted from the Labuan folklore of Pulau Rusukan Besar and Pulau Rusukan Kecil.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 12 & 13: FAQ & TROUBLESHOOTING -->
+    <section class="section help" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Wayfinder's Compendium</p>
+          <h2 id="faq-title">Need Guidance On Your Journey?</h2>
+          <p class="section-sub">Find answers to common questions and continue your exploration of Pulau Mayat without interruption.</p>
+        </header>
+
+        <div class="faq-list">
+          <details open>
+            <summary>1. How do I navigate the Digital Storybook and audio narration?</summary>
+            <p>Use the <strong>Previous Page</strong> and <strong>Next Page</strong> buttons, tap any chapter number from 1 to 12, or swipe directly across the illustration on mobile devices. Switch between English, Bahasa Melayu, and Kedayan audio narration at any time.</p>
+          </details>
+          <details>
+            <summary>2. Can I experience the Augmented Reality scenes without a printed book?</summary>
+            <p>Yes. Select <strong>View Marker In Full</strong> on any story page or chapter card to display the high-resolution marker on a laptop, tablet, or second screen, then scan it using your phone's AR camera.</p>
+          </details>
+          <details id="camera-help">
+            <summary>3. How do I interact with the 3D models once a marker is detected?</summary>
+            <p>Once the 3D scene rises above the page, <strong>tap</strong> the model to cycle through animations, <strong>drag</strong> with one finger to rotate it, and <strong>pinch</strong> with two fingers (or scroll) to zoom in and examine details.</p>
+          </details>
+          <details>
+            <summary>4. Is my camera feed recorded or uploaded anywhere?</summary>
+            <p>Never. All image tracking happens locally in real time inside your mobile browser. No video or camera frames are recorded, stored, or transmitted to any server.</p>
+          </details>
+        </div>
+
+        <h3 class="trouble-title">Troubleshooting &amp; Field Remedies</h3>
+        <dl class="quick-grid">
+          <div>
+            <dt>Camera Permission Not Granted</dt>
+            <dd>Ensure the site is opened over <strong>HTTPS</strong>. Tap the lock/settings icon in your browser address bar, set Camera to <strong>Allow</strong>, and reload the page.</dd>
+          </div>
+          <div>
+            <dt>AR Marker Not Detected</dt>
+            <dd>Keep the page flat and ensure all four corners are visible inside the frame. Avoid harsh screen glare and scan one page at a time in steady lighting.</dd>
+          </div>
+          <div>
+            <dt>Flipbook or Gestures Unresponsive on Mobile</dt>
+            <dd>Swipe horizontally across the illustrated page frame, or use the numbered chapter buttons (1–12) directly below the story text.</dd>
+          </div>
+          <div>
+            <dt>Slow Loading on Unstable Internet</dt>
+            <dd>3D models load on demand only when a page is scanned. Hold steady for a few seconds on the first scan, or explore the digital storybook and quiz while assets finish caching.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- SECTION 14: FINAL CALL TO ACTION -->
+    <section class="final-cta" aria-labelledby="cta-title">
+      <div class="ocean-rays" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="eyebrow">The Waves Remember</p>
+        <h2 id="cta-title">The Legend Awaits</h2>
+        <p class="final-sub">
+          Read the story. Meet the characters. Bring the legend into your world.<br>
+          Discover whether you have what it takes to become a Keeper of the Legend.
+        </p>
+        <div class="hero-actions">
+          <a class="button main-button" href="#story">📖 Uncover The Legend</a>
+          <a class="button quiet" href="#ar" data-scan>📱 Experience AR</a>
+          <a class="button quiet" href="#quiz">🏆 Take The Challenge</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <strong>Kisah Pulau Mayat Labuan</strong>
+      <nav aria-label="Footer links">
+        <a href="#story">The Story</a> ·
+        <a href="#characters">The Souls</a> ·
+        <a href="#ar">WebAR</a> ·
+        <a href="#quiz">The Challenge</a> ·
+        <a href="#team">Group 17</a>
+      </nav>
+      <span>© 2026 Group 17 · IT32603 UMSKAL</span>
+    </div>
+  </footer>
+
+  <dialog id="markerDialog" aria-labelledby="markerTitle">
+    <header>
+      <h2 id="markerTitle">AR Marker</h2>
+      <form method="dialog">
+        <button class="button quiet" type="submit" autofocus>Close</button>
+      </form>
+    </header>
+    <p>Scan this marker with your mobile phone camera in the WebAR section.</p>
+    <img id="fullMarker" width="1410" height="2000" alt="">
+  </dialog>
+
+  <noscript>
+    <p>Please enable JavaScript to experience the interactive storybook, WebAR scanner, and Legend Challenge.</p>
+  </noscript>
+</body>
+</html>
