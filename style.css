@@ -663,3 +663,79 @@ footer { background: var(--nav); color: #fff2e4; padding-block: 1.6rem; font-siz
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+
+/* 3D chapter preview */
+.model-preview {
+  box-sizing: border-box;
+  width: min(94vw, 58rem);
+  max-width: none;
+  max-height: 94dvh;
+  padding: 0;
+  border: 1px solid #c99162;
+  border-radius: 1rem;
+  background: #26162e;
+  color: #fff7e7;
+  box-shadow: 0 20px 75px #0c061bd9;
+}
+.model-preview::backdrop { background: #11091be0; }
+.preview-frame { display: grid; grid-template-rows: auto minmax(10rem, 1fr) auto; min-height: min(37rem, 89dvh); }
+.preview-header, .preview-controls {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: .75rem clamp(.65rem, 3vw, 1.35rem);
+}
+.preview-header h2 { font: 700 clamp(1rem, 4vw, 1.65rem) system-ui; letter-spacing: normal; margin: .1rem 0 0; }
+.preview-chapter { margin: 0; color: #ffce8c; font-size: .76rem; font-weight: 720; }
+.preview-stage {
+  position: relative;
+  display: grid;
+  min-height: min(20rem, 55dvh);
+  overflow: hidden;
+  border-block: 1px solid #ffd99b37;
+  background: radial-gradient(at 50% 28%, #503552 1%, #170f24 78%);
+}
+.preview-surface { min-height: 0; position: absolute; inset: 0; }
+.preview-surface model-viewer { width: 100%; height: 100%; display: block; --poster-color: transparent; }
+.preview-poster { width: 100%; height: 100%; object-fit: contain; opacity: .48; }
+.preview-status { margin: auto; z-index: 1; padding: .55rem .8rem; background: #21152cec; border-radius: .45rem; pointer-events: none; }
+.preview-controls { justify-content: flex-start; flex-wrap: wrap; }
+.preview-button {
+  display: inline-flex;
+  align-items: center;
+  padding: .38rem .65rem;
+  min-height: 44px;
+  border: 1px solid #f6c48079;
+  border-radius: .45rem;
+  background: #35233e;
+  color: #fff4e2;
+  font: 650 .85rem system-ui;
+  text-decoration: none;
+  cursor: pointer;
+}
+.preview-button:disabled { opacity: .5; cursor: default; }
+.preview-button[aria-pressed="true"] { border-color: #ffcc85; }
+.preview-launch { margin-left: auto; background: #ffd28f; color: #201124; border-color: #ffd28f; }
+.preview-button:focus-visible, .preview-surface model-viewer:focus-visible { outline: 3px solid #ffce8c; outline-offset: 2px; }
+.model-preview.preview-expanded, .model-preview:fullscreen {
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  border-radius: 0;
+}
+.model-preview.preview-expanded .preview-frame, .model-preview:fullscreen .preview-frame { height: 100%; }
+@media (max-width: 520px) {
+  .preview-controls { gap: .35rem; }
+  .preview-launch { margin-left: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .model-preview[open] { animation: show-preview .17s ease-out both; }
+  @keyframes show-preview { from { opacity: 0; transform: translateY(.5rem); } }
+}
+
+
+.carousel-controls.is-gallery-hidden { display: none; }
+.scene-carousel-deck.is-full { row-gap: 1rem; }
