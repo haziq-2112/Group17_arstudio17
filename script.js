@@ -260,6 +260,7 @@ const sceneDescriptions = [
 ];
 
 let carouselGroup = 0;
+let showAllChapters = false;
 const CARDS_PER_GROUP = 3;
 const totalGroups = Math.ceil(scenes.length / CARDS_PER_GROUP);
 const arCardsContainer = el("arCards");
@@ -280,14 +281,15 @@ const dotButtons = Array.from({ length: totalGroups }, (_, groupIndex) => {
 
 function renderCarousel() {
   const start = carouselGroup * CARDS_PER_GROUP;
-  const groupScenes = scenes.slice(start, start + CARDS_PER_GROUP);
+  const groupScenes = showAllChapters ? scenes : scenes.slice(start, start + CARDS_PER_GROUP);
+  arCardsContainer.classList.toggle("is-full", showAllChapters);
 
   arCardsContainer.style.opacity = "0.4";
   requestAnimationFrame(() => {
     arCardsContainer.replaceChildren(...groupScenes.map((scene, idx) => {
       const index = scene.number - 1;
       const card = document.createElement("article");
-      card.className = `scene-card${idx === 1 ? " featured" : ""}`;
+      card.className = `scene-card${!showAllChapters && idx === 1 ? " featured" : ""}`;
       card.style.animationDelay = `${idx * 65}ms`;
 
       const badge = document.createElement("span");
@@ -314,6 +316,19 @@ function renderCarousel() {
       markerBtn.textContent = "🔍 View Marker In Full";
       markerBtn.addEventListener("click", () => showMarker(index));
 
+      const previewBtn = document.createElement("button");
+      previewBtn.type = "button";
+      previewBtn.className = "button quiet";
+      previewBtn.textContent = "👁 Preview 3D Model";
+      previewBtn.addEventListener("click", async () => {
+        previewBtn.disabled = true;
+        try {
+          await openModelPreview(scene.number, scene.model, story.en[index][0]);
+        } catch {
+          previewBtn.textContent = "Preview unavailable · Retry";
+        } finally { previewBtn.disabled = false; }
+      });
+
       const scanBtn = document.createElement("a");
       scanBtn.className = "button main-button";
       scanBtn.href = "#ar";
@@ -326,7 +341,7 @@ function renderCarousel() {
 
       const controls = document.createElement("div");
       controls.className = "voice-bar";
-      controls.append(markerBtn, scanBtn);
+      controls.append(markerBtn, previewBtn, scanBtn);
 
       card.append(badge, image, heading, summary, controls);
       return card;
@@ -347,6 +362,15 @@ el("carouselNext").addEventListener("click", () => {
   carouselGroup = (carouselGroup + 1) % totalGroups;
   renderCarousel();
 });
+el("showAllChapters").addEventListener("click", event => {
+  showAllChapters = !showAllChapters;
+  event.currentTarget.setAttribute("aria-pressed", String(showAllChapters));
+  event.currentTarget.textContent = showAllChapters ? "Show chapter groups" : "View all 12 chapters";
+  const controls = el("carouselDots").closest(".carousel-controls");
+  controls.classList.toggle("is-gallery-hidden", showAllChapters);
+  renderCarousel();
+});
+
 renderCarousel();
 
 // Character Portrait Motion Preview
@@ -1379,3 +1403,181 @@ for (const shortcut of document.querySelectorAll("[data-scan]")) {
     if (!pending && !session) startCamera();
   });
 }
+
+// Connect the preview modal to the same AR entry point as the chapter card.
+document.addEventListener("chapter-preview-launch-ar", event => {
+  const chapter = event.detail.chapter;
+  if (!scenes[chapter - 1]) return;
+  event.preventDefault();
+  selectPage(chapter - 1);
+  location.hash = "ar";
+  if (!pending && !session) startCamera();
+});
+
+const linkedChapter = Number(new URLSearchParams(location.search).get("chapter"));
+if (Number.isInteger(linkedChapter) && scenes[linkedChapter - 1]) selectPage(linkedChapter - 1);
+
+
+// Standalone chapter model preview.
+const relative = path => new URL(path, document.baseURI).href;
+let modalPromise;
+let viewerPromise;
+let activeViewer;
+let requestId = 0;
+
+function viewerLibrary() {
+  // The element constructor reads this configuration as each viewer is created.
+  window.ModelViewerElement ||= {};
+  window.ModelViewerElement.dracoDecoderLocation = relative("./assets/ar/draco/");
+  viewerPromise ??= import("./assets/vendor/model-viewer.min.js")
+    .catch(() => import("https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"))
+    .then(() => {
+    const viewer = customElements.get("model-viewer");
+    if (!viewer) throw new Error("The 3D viewer could not be registered.");
+    viewer.dracoDecoderLocation = relative("./assets/ar/draco/");
+  }).catch(error => {
+    viewerPromise = undefined;
+    throw error;
+  });
+  return viewerPromise;
+}
+
+function loadModal() {
+  modalPromise ??= Promise.resolve().then(() => {
+    const template = document.getElementById("previewModalTemplate");
+    const dialog = template?.content.querySelector(".model-preview")?.cloneNode(true);
+    if (!dialog) throw new Error("The preview file does not contain a dialog.");
+    document.body.append(dialog);
+    const close = dialog.querySelector("[data-preview-close]");
+    const rotate = dialog.querySelector("[data-preview-rotate]");
+    const expand = dialog.querySelector("[data-preview-expand]");
+    close.addEventListener("click", () => dialog.close());
+    rotate.addEventListener("click", () => {
+      if (!activeViewer) return;
+      const enable = !activeViewer.hasAttribute("auto-rotate");
+      activeViewer.toggleAttribute("auto-rotate", enable);
+      rotate.setAttribute("aria-pressed", String(enable));
+    });
+    const isExpanded = () => dialog.classList.contains("preview-expanded") || document.fullscreenElement === dialog;
+    function updateFullscreen() {
+      const expanded = isExpanded();
+      expand.setAttribute("aria-pressed", String(expanded));
+      expand.textContent = expanded ? "Exit fullscreen" : "Fullscreen";
+    }
+    async function dismissFullscreen() {
+      dialog.classList.remove("preview-expanded");
+      if (document.fullscreenElement === dialog) {
+        try { await document.exitFullscreen(); } catch {}
+      }
+      updateFullscreen();
+    }
+    expand.addEventListener("click", async () => {
+      if (isExpanded()) {
+        await dismissFullscreen();
+        return;
+      }
+      try {
+        if (!dialog.requestFullscreen) throw new Error("Fullscreen unavailable");
+        await dialog.requestFullscreen();
+      } catch {
+        if (dialog.open) dialog.classList.add("preview-expanded");
+      }
+      if (!dialog.open) await dismissFullscreen();
+      updateFullscreen();
+    });
+    dialog.addEventListener("cancel", event => {
+      if (!isExpanded()) return;
+      event.preventDefault();
+      dismissFullscreen();
+    });
+    document.addEventListener("fullscreenchange", updateFullscreen);
+    dialog.addEventListener("close", () => {
+      if (dialog.open) return;
+      requestId++;
+      activeViewer?.remove();
+      activeViewer = null;
+      dismissFullscreen();
+    });
+    const launch = dialog.querySelector("[data-preview-launch]");
+    launch.addEventListener("click", event => {
+      const chapter = Number(launch.dataset.chapter);
+      const handoff = new CustomEvent("chapter-preview-launch-ar", { cancelable: true, detail: { chapter } });
+      if (!document.dispatchEvent(handoff)) event.preventDefault();
+      dialog.close();
+    });
+    return dialog;
+  }).catch(error => { modalPromise = undefined; throw error; });
+  return modalPromise;
+}
+
+async function openModelPreview(chapterId, modelPath, title) {
+  const chapter = Number(chapterId);
+  if (!Number.isInteger(chapter) || chapter < 1 || chapter > 12) throw new RangeError("Preview chapter must be between 1 and 12.");
+  const request = ++requestId;
+  const dialog = await loadModal();
+  if (request !== requestId) return;
+  const poster = relative(`./assets/site/page-${String(chapter).padStart(2,"0")}.jpg`);
+  const surface = dialog.querySelector(".preview-surface");
+  const status = dialog.querySelector(".preview-status");
+  const rotate = dialog.querySelector("[data-preview-rotate]");
+  const launch = dialog.querySelector("[data-preview-launch]");
+  dialog.querySelector("#preview-chapter").textContent = `Chapter ${chapter} / 12`;
+  dialog.querySelector("#preview-title").textContent = title || `Chapter ${chapter}`;
+  launch.dataset.chapter = String(chapter);
+  launch.href = relative(`./index.html?chapter=${chapter}#ar`);
+  const image = document.createElement("img");
+  image.className = "preview-poster";
+  image.alt = "";
+  image.src = poster;
+  surface.replaceChildren(image);
+  const live = () => dialog.open && request === requestId;
+  activeViewer = null;
+  rotate.disabled = true;
+  status.hidden = false;
+  status.textContent = "Loading 3D model…";
+  if (!dialog.open) dialog.showModal();
+  function showUnavailable(message) {
+    if (!live()) return;
+    surface.replaceChildren(image);
+    activeViewer = null;
+    rotate.disabled = true;
+    status.hidden = false;
+    status.textContent = message;
+  }
+  if (!modelPath) {
+    showUnavailable("3D Preview Coming Soon");
+    return;
+  }
+  try {
+    await viewerLibrary();
+  } catch {
+    showUnavailable("3D viewer could not load. Please try again.");
+    return;
+  }
+  if (!live()) return;
+  const viewer = document.createElement("model-viewer");
+  const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  viewer.setAttribute("camera-controls", "");
+  viewer.setAttribute("touch-action", "none");
+  viewer.setAttribute("loading", "eager");
+  viewer.setAttribute("interaction-prompt", "none");
+  viewer.setAttribute("rotation-per-second", "8deg");
+  viewer.setAttribute("auto-rotate-delay", "1000");
+  viewer.toggleAttribute("auto-rotate", motion);
+  viewer.setAttribute("alt", `Interactive 3D model for ${title || `Chapter ${chapter}`}`);
+  viewer.setAttribute("poster", poster);
+  rotate.setAttribute("aria-pressed", String(motion));
+  viewer.addEventListener("load", () => {
+    if (!live()) return;
+    status.hidden = true;
+    rotate.disabled = false;
+  }, { once: true });
+  viewer.addEventListener("error", () => {
+    showUnavailable("3D Preview Coming Soon");
+  }, { once: true });
+  activeViewer = viewer;
+  surface.replaceChildren(viewer);
+  viewer.src = relative(modelPath);
+}
+
+window.openModelPreview = openModelPreview;
