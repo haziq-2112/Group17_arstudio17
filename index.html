@@ -328,7 +328,8 @@
           <header class="section-head">
             <p class="eyebrow">12 Sacred Markers</p>
             <h3>Chapters Of The Living Legend</h3>
-            <p class="section-sub">Browse the twelve illustrated markers and summon any chapter into augmented reality.</p>
+            <p class="section-sub">Browse the illustrated chapters, preview an available model directly, or scan a marker to enter AR.</p>
+            <button class="button quiet" id="showAllChapters" type="button" aria-pressed="false">View all 12 chapters</button>
           </header>
 
           <div id="arCards" class="scene-carousel-deck" aria-live="polite"></div>
@@ -559,5 +560,28 @@
   <noscript>
     <p>Please enable JavaScript to experience the interactive storybook, WebAR scanner, and Legend Challenge.</p>
   </noscript>
+<template id="previewModalTemplate">
+<dialog id="model-preview" class="model-preview" aria-labelledby="preview-title" aria-describedby="preview-status">
+  <div class="preview-frame">
+    <header class="preview-header">
+      <div>
+        <p class="preview-chapter" id="preview-chapter"></p>
+        <h2 id="preview-title">Preview 3D Model</h2>
+      </div>
+      <button type="button" class="preview-button" data-preview-close autofocus>Close</button>
+    </header>
+    <div class="preview-stage">
+      <div class="preview-surface"></div>
+      <p id="preview-status" class="preview-status" role="status"></p>
+    </div>
+    <footer class="preview-controls">
+      <button type="button" class="preview-button" data-preview-rotate aria-pressed="true" disabled>Auto-rotate</button>
+      <button type="button" class="preview-button" data-preview-expand aria-pressed="false">Fullscreen</button>
+      <a class="preview-button preview-launch" data-preview-launch href="index.html#ar">Launch AR Experience</a>
+    </footer>
+  </div>
+</dialog>
+
+</template>
 </body>
 </html>
